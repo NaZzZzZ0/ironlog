@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronLog - Gym Workout & Strength Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>IRONLOG</h1>
+      <span>UPT Databases Project (3B) - David &amp; Mathias</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="page-1a">1A. Exercise Library</button>
+      <button class="tab-btn" data-tab="page-2a">2A. Add Exercise</button>
+      <button class="tab-btn" data-tab="page-1b">1B. Workouts &amp; Logger</button>
+      <button class="tab-btn" data-tab="page-2b">2B. Volume Analytics</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PAGE 1A: EXERCISE LIBRARY ==================== -->
+    <section id="page-1a" class="tab-content active">
+      <div class="section-header">
+        <h2>Exercise Library &amp; Muscle Group Explorer</h2>
+        <p>Student A (Cocoloș David-Ștefan) - Interactive JOIN report with multi-criteria filtering</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="filter-search" placeholder="Search exercise name..." />
+        <select id="filter-muscle">
+          <option value="">All Muscle Groups</option>
+        </select>
+        <select id="filter-equipment">
+          <option value="">All Equipment</option>
+          <option value="Barbell">Barbell</option>
+          <option value="Dumbbell">Dumbbell</option>
+          <option value="Machine">Machine</option>
+          <option value="Cable">Cable</option>
+          <option value="Bodyweight">Bodyweight</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Exercise</th>
+              <th>Target Muscle</th>
+              <th>Region (Recovery)</th>
+              <th>Equipment</th>
+              <th>Difficulty</th>
+              <th>Type</th>
+              <th>Execution Tip</th>
+            </tr>
+          </thead>
+          <tbody id="exercises-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2A: ADD NEW EXERCISE ==================== -->
+    <section id="page-2a" class="tab-content">
+      <div class="section-header">
+        <h2>Add New Exercise</h2>
+        <p>Student A (Cocoloș David-Ștefan) - Multi-table form resolving <code>muscle_id</code> foreign key</p>
+      </div>
+
+      <form id="add-exercise-form" class="card form-grid">
+        <div class="form-group">
+          <label>Exercise Name</label>
+          <input type="text" id="ex-name" required placeholder="e.g. Bulgarian Split Squat" />
+        </div>
+        <div class="form-group">
+          <label>Target Muscle Group</label>
+          <select id="ex-muscle" required></select>
+        </div>
+        <div class="form-group">
+          <label>Equipment</label>
+          <select id="ex-equipment" required>
+            <option value="Barbell">Barbell</option>
+            <option value="Dumbbell">Dumbbell</option>
+            <option value="Machine">Machine</option>
+            <option value="Cable">Cable</option>
+            <option value="Bodyweight">Bodyweight</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select id="ex-difficulty" required>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="ex-compound" /> Compound Multi-Joint Movement
+          </label>
+        </div>
+        <div class="form-group full-width">
+          <label>Execution Tip</label>
+          <input type="text" id="ex-tip" required placeholder="Form cue or setup instruction..." />
+        </div>
+        <div class="form-group full-width">
+          <button type="submit" class="btn-primary">Save Exercise to Database</button>
+          <span id="ex-feedback" class="feedback"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== PAGE 1B: WORKOUTS & LOGGER ==================== -->
+    <section id="page-1b" class="tab-content">
+      <div class="section-header">
+        <h2>Workout Session Builder &amp; Exercise Logger</h2>
+        <p>Student B (Mathias Milotin) - Master-Detail view &amp; M:N composite-key insertion</p>
+      </div>
+
+      <div class="two-col">
+        <!-- Form 1: Create Workout -->
+        <form id="add-workout-form" class="card">
+          <h3>1. Create New Workout Session</h3>
+          <div class="form-group">
+            <label>Workout Title</label>
+            <input type="text" id="wo-title" required placeholder="e.g. Upper Body Power" />
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="wo-date" required />
+          </div>
+          <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" id="wo-duration" min="1" value="65" required />
+          </div>
+          <button type="submit" class="btn-primary">Create Workout</button>
+          <span id="wo-feedback" class="feedback"></span>
+        </form>
+
+        <!-- Form 2: Log Exercise to Workout (M:N) -->
+        <form id="log-exercise-form" class="card">
+          <h3>2. Log Exercise into Workout (M:N)</h3>
+          <div class="form-group">
+            <label>Select Workout</label>
+            <select id="log-workout" required></select>
+          </div>
+          <div class="form-group">
+            <label>Select Exercise</label>
+            <select id="log-exercise" required></select>
+          </div>
+          <div class="inline-three">
+            <div class="form-group">
+              <label>Sets</label>
+              <input type="number" id="log-sets" min="1" value="3" required />
+            </div>
+            <div class="form-group">
+              <label>Reps</label>
+              <input type="number" id="log-reps" min="1" value="10" required />
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="log-weight" min="0" step="0.5" value="40" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Add Exercise to Workout</button>
+          <span id="log-feedback" class="feedback"></span>
+        </form>
+      </div>
+
+      <h3 class="sub-heading">Logged Workout Sessions (Master-Detail)</h3>
+      <div id="workouts-list" class="workouts-grid"></div>
+    </section>
+
+    <!-- ==================== PAGE 2B: ANALYTICS ==================== -->
+    <section id="page-2b" class="tab-content">
+      <div class="section-header">
+        <h2>Training Volume &amp; Muscle Group Analytics</h2>
+        <p>Student B (Mathias Milotin) - SQL <code>GROUP BY</code>, <code>COUNT</code>, and <code>SUM</code> Aggregation Reports</p>
+      </div>
+
+      <h3>Total Lifted Volume per Muscle Group</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Muscle Group</th>
+              <th>Body Region</th>
+              <th>Workouts Trained</th>
+              <th>Total Sets</th>
+              <th>Total Reps</th>
+              <th>Total Volume (kg)</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-muscle-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Workload Summary per Workout Session</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workout Title</th>
+              <th>Date</th>
+              <th>Duration</th>
+              <th>Exercises</th>
+              <th>Total Sets</th>
+              <th>Session Volume (kg)</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-workout-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
